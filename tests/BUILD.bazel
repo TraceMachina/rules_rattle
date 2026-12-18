@@ -1,0 +1,18 @@
+load("//:defs.bzl", "rattle_run_test")
+
+genrule(
+    name = "driver",
+    srcs = ["driver.sh"],
+    outs = ["test_driver"],
+    cmd = "cp $< $@ && chmod +x $@",
+    executable = True,
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+rattle_run_test(
+    name = "fixture_test",
+    binary = "//examples/app",
+    stdout = "fixture\n",
+    tags = ["manual"],
+)

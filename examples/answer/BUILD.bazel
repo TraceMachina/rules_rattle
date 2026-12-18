@@ -1,0 +1,13 @@
+load("//:defs.bzl", "rattle_library", "rattle_test")
+
+rattle_library(
+    name = "answer",
+    deps = ["@rattle//library/std"],
+    proved = False,
+)
+
+rattle_test(
+    name = "answer_test",
+    crate = ":answer",
+    proved = False,
+)

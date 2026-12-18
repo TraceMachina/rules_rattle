@@ -1,0 +1,23 @@
+load("//:defs.bzl", "rattle_binary", "rattle_check", "rattle_mir", "rattle_run_test")
+
+rattle_binary(
+    name = "app",
+    deps = ["//examples/answer", "@rattle//library/std"],
+    proved = False,
+)
+
+rattle_check(
+    name = "check",
+    crates = [":app", "//examples/answer"],
+)
+
+rattle_mir(
+    name = "mir",
+    crate = ":app",
+)
+
+rattle_run_test(
+    name = "app_test",
+    binary = ":app",
+    stdout = "42\n",
+)

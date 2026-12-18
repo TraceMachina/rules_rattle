@@ -1,0 +1,11 @@
+load("//:defs.bzl", "rattle_binary", "rattle_run_test")
+
+rattle_binary(
+    name = "proved",
+    deps = ["@rattle//library/std"],
+)
+
+rattle_run_test(
+    name = "proved_test",
+    binary = ":proved",
+)
