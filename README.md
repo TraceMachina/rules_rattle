@@ -1,5 +1,8 @@
 # rules_rattle
 
+> [!CAUTION]
+> These Bazel rules are at least as unstable as Rattle itself and probably less stable.
+
 Bazel 9 rules for [Rattle](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle).
 This module exposes Anthropic's crate, proof, test and FFI rules through
 [defs.bzl](defs.bzl) and adds three rules for interface builds, MIR collection
